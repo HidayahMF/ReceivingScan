@@ -11,7 +11,7 @@ nvidia-smi # optional
 docker compose -f infra/docker-compose.yml config
 ```
 
-Create `.env`/Portainer environment values from `.env.example` using secure storage. Start only the scaffold stack after approval with `docker compose -f infra/docker-compose.yml up -d --build`. Verify `/health` through the internal backend route and the frontend port. Do not enable the `local-vlm` profile until resources, model license, and a local benchmark are approved.
+Create `.env`/Portainer environment values from `.env.example` using secure storage. Start only the scaffold stack after approval with `docker compose -f infra/docker-compose.yml up -d --build`. Verify `/health` through the internal backend route and the frontend port `3024`. Do not enable the `local-vlm` profile until resources, model license, and a local benchmark are approved.
 
 The backend image targets Python 3.12 and installs only `requirements-base.txt`. The Celery worker and `ocr-smoke` profile use `backend/Dockerfile.ocr`, which adds PaddlePaddle/PaddleOCR and persists model cache in the `paddle_models` volume. PaddleOCR and its Paddle runtime are platform-specific; verify the approved Linux CPU package combination before using this image beyond staging.
 
