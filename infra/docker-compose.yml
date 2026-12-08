@@ -7,8 +7,31 @@ services:
   backend:
     build: ../backend
     restart: unless-stopped
-    env_file: [../.env]
-    environment: { STORAGE_PATH: /var/lib/receiving-ai }
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_SECRET: ${APP_SECRET:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3024}
+      STORAGE_PATH: /var/lib/receiving-ai
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-10485760}
+      ALLOWED_IMAGE_TYPES: ${ALLOWED_IMAGE_TYPES:-image/jpeg,image/png,image/webp,application/pdf}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      SQLSERVER_HOST: ${SQLSERVER_HOST:-}
+      SQLSERVER_PORT: ${SQLSERVER_PORT:-1433}
+      SQLSERVER_DATABASE: ${SQLSERVER_DATABASE:-}
+      SQLSERVER_USER: ${SQLSERVER_USER:-}
+      SQLSERVER_PASSWORD: ${SQLSERVER_PASSWORD:-}
+      SQLSERVER_ENCRYPT: ${SQLSERVER_ENCRYPT:-true}
+      MYSQL_PO_HOST: ${MYSQL_PO_HOST:-}
+      MYSQL_PO_PORT: ${MYSQL_PO_PORT:-3306}
+      MYSQL_PO_DATABASE: ${MYSQL_PO_DATABASE:-}
+      MYSQL_PO_READONLY_USER: ${MYSQL_PO_READONLY_USER:-}
+      MYSQL_PO_PASSWORD: ${MYSQL_PO_PASSWORD:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      ENABLE_LOCAL_VLM: ${ENABLE_LOCAL_VLM:-false}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-60}
+      OLLAMA_MAX_RETRIES: ${OLLAMA_MAX_RETRIES:-2}
+      TESSERACT_CMD: ${TESSERACT_CMD:-}
     volumes: [receiving_files:/var/lib/receiving-ai]
     expose: ["8000"]
     depends_on: [redis]
@@ -18,8 +41,31 @@ services:
       context: ../backend
       dockerfile: Dockerfile.ocr
     restart: unless-stopped
-    env_file: [../.env]
-    environment: { STORAGE_PATH: /var/lib/receiving-ai }
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_SECRET: ${APP_SECRET:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3024}
+      STORAGE_PATH: /var/lib/receiving-ai
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-10485760}
+      ALLOWED_IMAGE_TYPES: ${ALLOWED_IMAGE_TYPES:-image/jpeg,image/png,image/webp,application/pdf}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      SQLSERVER_HOST: ${SQLSERVER_HOST:-}
+      SQLSERVER_PORT: ${SQLSERVER_PORT:-1433}
+      SQLSERVER_DATABASE: ${SQLSERVER_DATABASE:-}
+      SQLSERVER_USER: ${SQLSERVER_USER:-}
+      SQLSERVER_PASSWORD: ${SQLSERVER_PASSWORD:-}
+      SQLSERVER_ENCRYPT: ${SQLSERVER_ENCRYPT:-true}
+      MYSQL_PO_HOST: ${MYSQL_PO_HOST:-}
+      MYSQL_PO_PORT: ${MYSQL_PO_PORT:-3306}
+      MYSQL_PO_DATABASE: ${MYSQL_PO_DATABASE:-}
+      MYSQL_PO_READONLY_USER: ${MYSQL_PO_READONLY_USER:-}
+      MYSQL_PO_PASSWORD: ${MYSQL_PO_PASSWORD:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      ENABLE_LOCAL_VLM: ${ENABLE_LOCAL_VLM:-false}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-60}
+      OLLAMA_MAX_RETRIES: ${OLLAMA_MAX_RETRIES:-2}
+      TESSERACT_CMD: ${TESSERACT_CMD:-}
     volumes: [receiving_files:/var/lib/receiving-ai]
     command: ["celery", "-A", "app.workers.celery_app", "worker", "--loglevel=INFO"]
     depends_on: [redis]
